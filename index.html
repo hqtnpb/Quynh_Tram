@@ -130,6 +130,20 @@
             background: linear-gradient(180deg, #fff9f2 0%, #f9eaec 100%);
         }
 
+        .hero-announcement {
+            max-width: 560px;
+            margin: 0 auto 18px;
+            padding: 8px 13px;
+            border: 1px solid #e8c9cb;
+            border-radius: 14px;
+            background: rgba(255, 250, 243, 0.9);
+            color: var(--red-dark);
+            font-size: 0.98rem;
+            line-height: 1.35;
+            box-shadow: 0 3px 10px rgba(125, 17, 24, 0.07);
+            animation: text-arrive 600ms ease both;
+        }
+
         .hero-bow {
             width: 150px;
             max-width: 45%;
@@ -233,6 +247,118 @@
             width: 21px;
             height: 21px;
             fill: currentColor;
+        }
+
+        .music-toggle {
+            min-height: 38px;
+            margin: 0;
+            padding: 6px 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            border: 1px solid var(--pink-bow);
+            border-radius: 999px;
+            background: var(--bg-card);
+            color: var(--red-dark);
+            box-shadow: 0 3px 9px rgba(125, 17, 24, 0.1);
+            font: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        .music-toggle:hover {
+            transform: translateY(-2px);
+            background: var(--pink-soft);
+            box-shadow: 0 5px 12px rgba(125, 17, 24, 0.14);
+        }
+
+        .music-toggle[aria-pressed="true"] {
+            background: var(--pink-soft);
+        }
+
+        .music-invite-wrap {
+            width: min(290px, 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin: 12px auto 0;
+        }
+
+        .music-toggle.is-highlighted {
+            animation: music-toggle-pulse 1.8s ease-in-out infinite;
+        }
+
+        .music-prompt {
+            position: relative;
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--pink-bow);
+            border-radius: 16px;
+            background: linear-gradient(145deg, #fffaf3, #f9eaec);
+            color: var(--red-dark);
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(125, 17, 24, 0.13);
+            animation: music-prompt-in 320ms ease both;
+        }
+
+        .music-prompt::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -7px;
+            width: 13px;
+            height: 13px;
+            border-right: 1px solid var(--pink-bow);
+            border-bottom: 1px solid var(--pink-bow);
+            background: #f9eaec;
+            transform: translateX(-50%) rotate(45deg);
+        }
+
+        .music-prompt[hidden] {
+            display: none;
+        }
+
+        .music-prompt p {
+            margin-bottom: 8px;
+            font-size: 1rem;
+            line-height: 1.3;
+        }
+
+        .music-prompt-actions {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .music-prompt-actions button {
+            min-height: 34px;
+            padding: 5px 13px;
+            border: 1px solid var(--pink-bow);
+            border-radius: 999px;
+            background: #fff;
+            color: var(--red-dark);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .music-prompt-actions .music-prompt-listen {
+            border-color: var(--red-dark);
+            background: var(--red-main);
+            color: #fff;
+        }
+
+        .music-prompt-status {
+            margin: 7px 0 0;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        .music-toggle:focus-visible {
+            outline: 2px solid var(--red-main);
+            outline-offset: 3px;
         }
 
         .phone-dialog {
@@ -464,6 +590,7 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
+            overflow-anchor: none;
         }
 
         .schedule-day[hidden] {
@@ -564,16 +691,44 @@
             animation: beauty-icon-open 450ms ease both;
         }
 
+        .schedule-day.is-closing .day-icon {
+            animation: beauty-icon-close 320ms cubic-bezier(0.4, 0, 0.2, 1) both;
+        }
+
         .schedule-day-panel {
-            padding: 0 10px 10px;
-            animation: schedule-panel-open 280ms ease both;
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 320ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .schedule-day[open]:not(.is-closing) .schedule-day-panel {
+            grid-template-rows: 1fr;
+        }
+
+        .schedule-day.is-closing .schedule-day-panel {
+            grid-template-rows: 0fr;
+            pointer-events: none;
+        }
+
+        .schedule-day-panel-content {
+            min-height: 0;
+            overflow: hidden;
+            padding: 0;
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: opacity 240ms ease, transform 320ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .schedule-day[open]:not(.is-closing) .schedule-day-panel-content {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .slot-grid {
             display: grid;
             grid-template-columns: repeat(9, minmax(0, 1fr));
             gap: 5px;
-            padding-top: 10px;
+            padding: 10px 0;
             border-top: 1px dashed #e6c6c8;
         }
 
@@ -619,18 +774,6 @@
             opacity: 1;
         }
 
-        @keyframes schedule-panel-open {
-            from {
-                opacity: 0;
-                transform: translateY(-8px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
         @keyframes beauty-icon-sway {
             0%, 100% {
                 transform: rotate(-7deg);
@@ -647,11 +790,17 @@
             }
 
             60% {
-                transform: scale(1.16) rotate(-12deg);
+                transform: scale(1.08) rotate(-8deg);
             }
 
             100% {
                 transform: scale(1) rotate(0);
+            }
+        }
+
+        @keyframes beauty-icon-close {
+            to {
+                transform: scale(0.94) rotate(6deg);
             }
         }
 
@@ -980,6 +1129,30 @@
             }
         }
 
+        @keyframes music-toggle-pulse {
+            0%, 100% {
+                box-shadow: 0 3px 9px rgba(125, 17, 24, 0.1);
+                transform: scale(1);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(232, 162, 172, 0.28);
+                transform: scale(1.04);
+            }
+        }
+
+        @keyframes music-prompt-in {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         @keyframes contact-float {
             0%, 100% {
                 transform: translateY(0);
@@ -1025,6 +1198,10 @@
     <div class="container">
         <!-- 1. HERO -->
         <section class="card hero">
+            <p class="hero-announcement">
+                Lịch này shop sẽ cập nhật liên tục nên các nàng yên tâm sẽ khum bị trùng. Các nàng chỉ cần xem và
+                nhắn cho shop để đặt lịch thui nhé ạ!
+            </p>
             <svg class="hero-bow" viewBox="0 0 200 95" fill="none" xmlns="http://www.w3.org/2000/svg"
                 aria-hidden="true">
                 <path d="M98 48C68 10 20 8 18 42C16 70 58 76 98 52" stroke="#e8a2ac" stroke-width="11"
@@ -1060,6 +1237,22 @@
                     </svg>
                 </button>
             </nav>
+            <div class="music-invite-wrap">
+                <div class="music-prompt" id="musicPrompt" role="region" aria-live="polite"
+                    aria-labelledby="musicPromptMessage">
+                    <p id="musicPromptMessage">Shop có nhạc Tết đó. Nàng có muốn nghe thử khum. Hihi =)))</p>
+                    <div class="music-prompt-actions">
+                        <button class="music-prompt-listen" id="tryMusicButton" type="button">Nghe thử</button>
+                        <button id="dismissMusicPrompt" type="button">Để sau</button>
+                    </div>
+                    <p class="music-prompt-status" id="musicPromptStatus" aria-live="polite"></p>
+                </div>
+                <button class="music-toggle is-highlighted" id="musicToggle" type="button" aria-label="Bật nhạc nền"
+                    aria-pressed="false">
+                    <span aria-hidden="true">♫</span>
+                    <span id="musicToggleLabel">Bật nhạc</span>
+                </button>
+            </div>
             <div class="scroll-cue" aria-hidden="true">
                 <span>Các nàng cuộn xuống để xem thông tin cụ thể nhé ~~</span>
                 <span class="scroll-cue-arrow">↓</span>
@@ -1122,6 +1315,10 @@
         </section>
     </div>
 
+    <audio id="backgroundMusic"
+        src="./Một Năm Mới Bình An - Sơn Tùng M-TP x AM Remix ♫ Đàn Em Thơ Khoe Áo Mới Remix Nhạc Tết 2027.mp3"
+        preload="auto"></audio>
+
     <button class="back-to-top" id="backToTop" type="button" aria-label="Lên đầu trang" title="Lên đầu trang" hidden>
         <span aria-hidden="true">↑</span>
     </button>
@@ -1168,7 +1365,7 @@
         ];
 
         const NOTES = [
-            "<strong>Nailbox</strong> nhận đến hết ngày <strong>27/1 (20 Tết ÂL)</strong>.",
+            "<strong>Nailbox</strong> shop chỉ nhận đến hết ngày <strong>26/1 (19 Tết ÂL)</strong>.",
             "Ngày Tết lượng khách quá tải nên tiệm không nhận các mẫu vẽ, design quá cầu kì. Nàng hãy gửi mẫu cho tiệm trước để được tư vấn phù hợp nha.",
             "Ưu tiên cho khách đã book lịch, tiệm giữ lịch <strong>15 phút</strong>. Sau 15 phút tiệm xin phép huỷ lịch hoặc xếp vào giờ khác ạ.",
             "Khi đến nàng có thể sẽ được làm đúng giờ hoặc chờ một chút vì thời gian linh động theo khách hàng, mong quý khách thông cảm ạ.",
@@ -1185,6 +1382,33 @@
 
         const scheduleSearch = document.getElementById("scheduleSearch");
         const searchStatus = document.getElementById("searchStatus");
+        const scheduleCloseTimers = new WeakMap();
+        const scheduleCloseDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 360;
+
+        function closeScheduleDay(day) {
+            if (!day.open || day.classList.contains("is-closing")) return;
+            day.classList.add("is-closing");
+            day.querySelector(".schedule-day-summary").setAttribute("aria-expanded", "false");
+            day.querySelector(".day-toggle-hint").textContent = "Xem khung giờ";
+            const closeTimer = window.setTimeout(() => {
+                day.open = false;
+                day.classList.remove("is-closing");
+                scheduleCloseTimers.delete(day);
+            }, scheduleCloseDuration);
+            scheduleCloseTimers.set(day, closeTimer);
+        }
+
+        function openScheduleDay(day) {
+            const closeTimer = scheduleCloseTimers.get(day);
+            if (closeTimer !== undefined) {
+                window.clearTimeout(closeTimer);
+                scheduleCloseTimers.delete(day);
+            }
+            day.classList.remove("is-closing");
+            day.open = true;
+            day.querySelector(".schedule-day-summary").setAttribute("aria-expanded", "true");
+            day.querySelector(".day-toggle-hint").textContent = "Đóng khung giờ";
+        }
 
         function normalizeScheduleDate(value) {
             const dateMatch = value.trim().match(/^(\d{1,2})\s*[/. -]\s*(\d{1,2})$/);
@@ -1202,7 +1426,17 @@
             days.forEach(day => {
                 const matches = !query || normalizeScheduleDate(day.dataset.solarDate) === query;
                 day.hidden = !matches;
-                if (!matches) day.open = false;
+                if (!matches) {
+                    const closeTimer = scheduleCloseTimers.get(day);
+                    if (closeTimer !== undefined) {
+                        window.clearTimeout(closeTimer);
+                        scheduleCloseTimers.delete(day);
+                    }
+                    day.classList.remove("is-closing");
+                    day.open = false;
+                    day.querySelector(".schedule-day-summary").setAttribute("aria-expanded", "false");
+                    day.querySelector(".day-toggle-hint").textContent = "Xem khung giờ";
+                }
                 if (matches) matchCount += 1;
             });
 
@@ -1229,6 +1463,7 @@
                 const summary = document.createElement("summary");
                 summary.className = "schedule-day-summary";
                 summary.setAttribute("aria-controls", `schedule-slots-${rowIndex}`);
+                summary.setAttribute("aria-expanded", "false");
 
                 const dateBadge = document.createElement("span");
                 dateBadge.className = "date-badge";
@@ -1252,6 +1487,8 @@
                 const panel = document.createElement("div");
                 panel.className = "schedule-day-panel";
                 panel.id = `schedule-slots-${rowIndex}`;
+                const panelContent = document.createElement("div");
+                panelContent.className = "schedule-day-panel-content";
                 const slotGrid = document.createElement("div");
                 slotGrid.className = "slot-grid";
 
@@ -1275,13 +1512,19 @@
                     slotGrid.appendChild(slotItem);
                 });
 
-                panel.appendChild(slotGrid);
+                panelContent.appendChild(slotGrid);
+                panel.appendChild(panelContent);
                 day.append(summary, panel);
-                day.addEventListener("toggle", () => {
-                    if (!day.open) return;
+                summary.addEventListener("click", event => {
+                    event.preventDefault();
+                    if (day.open && !day.classList.contains("is-closing")) {
+                        closeScheduleDay(day);
+                        return;
+                    }
                     scheduleList.querySelectorAll(".schedule-day[open]").forEach(openDay => {
-                        if (openDay !== day) openDay.open = false;
+                        if (openDay !== day) closeScheduleDay(openDay);
                     });
+                    openScheduleDay(day);
                 });
                 scheduleList.appendChild(day);
             });
@@ -1375,6 +1618,48 @@
             if (event.clientX < bounds.left || event.clientX > bounds.right ||
                 event.clientY < bounds.top || event.clientY > bounds.bottom) {
                 phoneDialog.close();
+            }
+        });
+
+        const backgroundMusic = document.getElementById("backgroundMusic");
+        const musicToggle = document.getElementById("musicToggle");
+        const musicToggleLabel = document.getElementById("musicToggleLabel");
+        const musicPrompt = document.getElementById("musicPrompt");
+        const musicPromptStatus = document.getElementById("musicPromptStatus");
+        const updateMusicToggle = () => {
+            const isPlaying = !backgroundMusic.paused && !backgroundMusic.ended;
+            musicToggle.setAttribute("aria-pressed", String(isPlaying));
+            musicToggle.setAttribute("aria-label", isPlaying ? "Tắt nhạc nền" : "Bật nhạc nền");
+            musicToggleLabel.textContent = isPlaying ? "Tắt nhạc" : "Bật nhạc";
+        };
+        backgroundMusic.addEventListener("play", updateMusicToggle);
+        backgroundMusic.addEventListener("pause", updateMusicToggle);
+        backgroundMusic.addEventListener("ended", updateMusicToggle);
+        const hideMusicPrompt = () => {
+            musicPrompt.hidden = true;
+            musicToggle.classList.remove("is-highlighted");
+        };
+        const playBackgroundMusic = async () => {
+            try {
+                await backgroundMusic.play();
+                updateMusicToggle();
+                hideMusicPrompt();
+            } catch (error) {
+                console.error("Could not play the background music.", error);
+                musicToggleLabel.textContent = "Thử phát lại";
+                musicPromptStatus.textContent = "Chưa bật được nhạc, nàng thử lại nhé!";
+            }
+        };
+        document.getElementById("tryMusicButton").addEventListener("click", playBackgroundMusic);
+        document.getElementById("dismissMusicPrompt").addEventListener("click", () => {
+            hideMusicPrompt();
+            musicToggle.focus();
+        });
+        musicToggle.addEventListener("click", () => {
+            if (backgroundMusic.paused) {
+                playBackgroundMusic();
+            } else {
+                backgroundMusic.pause();
             }
         });
 
