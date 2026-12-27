@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Coiny&family=Dancing+Script:wght@600;700&family=Patrick+Hand&display=swap"
         rel="stylesheet" />
     <style>
         :root {
@@ -31,8 +31,12 @@
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Be Vietnam Pro', sans-serif;
+            font-family: 'Patrick Hand', cursive;
             color: var(--text-main);
             background-color: var(--bg-paper);
             background-image:
@@ -60,6 +64,37 @@
             box-shadow: var(--shadow);
             position: relative;
             overflow: hidden;
+            animation: card-arrive 700ms both;
+            transition: transform 220ms ease, box-shadow 220ms ease;
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(36px) scale(0.98);
+            filter: blur(4px);
+            animation: none;
+            transition:
+                opacity 700ms ease,
+                transform 850ms cubic-bezier(0.2, 0.75, 0.25, 1),
+                filter 850ms ease;
+        }
+
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 120ms;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 240ms;
+        }
+
+        .card:hover {
+            box-shadow: 0 16px 34px rgba(125, 17, 24, 0.13);
         }
 
         /* Decorative corner bows */
@@ -70,6 +105,7 @@
             left: 14px;
             font-size: 20px;
             opacity: 0.7;
+            animation: bow-bob 3s ease-in-out infinite;
         }
 
         .card::after {
@@ -79,11 +115,17 @@
             right: 14px;
             font-size: 20px;
             opacity: 0.7;
+            animation: bow-bob 3s ease-in-out -1.5s infinite;
         }
 
         /* Hero Section */
         .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
             text-align: center;
+            min-height: calc(100vh - 68px);
+            min-height: calc(100svh - 68px);
             padding: 40px 20px 32px;
             background: linear-gradient(180deg, #fff9f2 0%, #f9eaec 100%);
         }
@@ -93,22 +135,30 @@
             max-width: 45%;
             margin: 0 auto -12px;
             display: block;
+            transform-origin: 50% 50%;
+            animation: bow-sway 4s ease-in-out infinite;
         }
 
         .hero-title {
+            font-family: 'Coiny', cursive;
             font-size: clamp(2rem, 6vw, 3.1rem);
-            font-weight: 800;
-            color: var(--red-dark);
-            letter-spacing: 1px;
+            font-weight: 400;
+            color: var(--red-main);
+            letter-spacing: 0.5px;
             text-transform: uppercase;
             line-height: 1.15;
+            text-shadow:
+                2px 3px 0 #7d1118,
+                0 5px 12px rgba(125, 17, 24, 0.18);
+            animation: title-arrive 800ms 120ms both, title-glow 3.5s 1s ease-in-out infinite;
         }
 
         .hero-subtitle {
-            font-family: 'Dancing Script', cursive;
+            font-family: 'Coiny', cursive;
             font-size: clamp(2rem, 5.5vw, 2.8rem);
             color: var(--red-main);
             margin-top: 2px;
+            animation: text-arrive 700ms 280ms both;
         }
 
         .ribbon-divider {
@@ -116,6 +166,7 @@
             color: var(--red-main);
             letter-spacing: 8px;
             font-size: 16px;
+            animation: ribbon-twinkle 2.4s ease-in-out infinite;
         }
 
         .brand-tag {
@@ -128,45 +179,25 @@
             font-family: 'Dancing Script', cursive;
             font-size: 1.45rem;
             color: var(--red-dark);
+            animation: tag-arrive 700ms 420ms both, tag-glow 3s 1.2s ease-in-out infinite;
         }
 
-        .hero-actions {
-            margin-top: 20px;
+        .scroll-cue {
             display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 10px 18px;
-            border-radius: 999px;
-            border: none;
-            font-family: inherit;
-            font-size: 0.92rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            gap: 2px;
+            margin-top: 26px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            animation: text-arrive 700ms 600ms both;
         }
 
-        .btn:active {
-            transform: scale(0.97);
-        }
-
-        .btn-primary {
-            background: var(--red-main);
-            color: #fff;
-            box-shadow: 0 6px 16px rgba(168, 28, 36, 0.25);
-        }
-
-        .btn-outline {
-            background: #fff;
-            color: var(--red-dark);
-            border: 1.5px solid var(--border-color);
+        .scroll-cue-arrow {
+            color: var(--red-main);
+            font-size: 1.5rem;
+            line-height: 1;
+            animation: cue-bounce 1.4s ease-in-out infinite;
         }
 
         /* Section Headings */
@@ -176,14 +207,17 @@
         }
 
         .section-head h2 {
-            font-size: 1.6rem;
-            font-weight: 800;
+            font-family: 'Coiny', cursive;
+            font-size: clamp(1.35rem, 4vw, 1.7rem);
+            font-weight: 400;
             color: var(--red-dark);
             text-transform: uppercase;
+            letter-spacing: 0.4px;
+            text-shadow: 1px 2px 0 rgba(125, 17, 24, 0.12);
         }
 
         .section-head p {
-            font-size: 0.9rem;
+            font-size: 1rem;
             color: var(--text-muted);
             margin-top: 4px;
         }
@@ -194,7 +228,7 @@
             gap: 14px;
             flex-wrap: wrap;
             margin-bottom: 14px;
-            font-size: 0.85rem;
+            font-size: 0.95rem;
         }
 
         .legend-item {
@@ -220,98 +254,243 @@
             border: 1.5px solid #c9a7aa;
         }
 
-        .dot-surcharge {
-            background: #fff1dc;
-            border: 1.5px solid var(--gold);
+        .dot-closed {
+            background: #f6e8e9;
+            border: 1.5px dashed #bda2a4;
         }
 
-        /* Schedule Table */
-        .table-wrap {
-            overflow-x: auto;
-            border-radius: 14px;
-            border: 1.5px solid var(--red-dark);
-            background: #fff;
+        .schedule-search {
+            margin-bottom: 12px;
         }
 
-        table {
+        .schedule-search label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--red-dark);
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .schedule-search input {
             width: 100%;
-            border-collapse: collapse;
-            min-width: 560px;
+            min-height: 44px;
+            padding: 9px 14px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            background: #fffdfb;
+            color: var(--text-main);
+            font: inherit;
+            font-size: 1rem;
+            box-shadow: inset 0 1px 3px rgba(125, 17, 24, 0.05);
         }
 
-        td {
-            border: 1px solid #e2c8ca;
-            padding: 10px 6px;
+        .schedule-search input:focus-visible {
+            outline: 2px solid var(--pink-bow);
+            outline-offset: 2px;
+        }
+
+        .search-status {
+            min-height: 1.3em;
+            margin-top: 4px;
+            color: var(--text-muted);
+            font-size: 0.88rem;
             text-align: center;
-            vertical-align: middle;
         }
 
-        .date-cell {
-            background: var(--red-dark);
+        /* Schedule Accordion */
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .schedule-day[hidden] {
+            display: none;
+        }
+
+        .schedule-day {
+            overflow: hidden;
+            border: 1px solid #ead4d6;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #fffdf9, #fff5f3);
+            box-shadow: 0 3px 9px rgba(125, 17, 24, 0.06);
+            transition: border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        .schedule-day[open] {
+            border-color: var(--pink-bow);
+            box-shadow: 0 7px 16px rgba(125, 17, 24, 0.1);
+        }
+
+        .schedule-day-summary {
+            min-height: 62px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .schedule-day-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .schedule-day-summary::marker {
+            content: "";
+        }
+
+        .schedule-day-summary:hover {
+            background: rgba(245, 216, 220, 0.35);
+        }
+
+        .schedule-day-summary:focus-visible {
+            outline: 2px solid var(--red-main);
+            outline-offset: -3px;
+            border-radius: 15px;
+        }
+
+        .schedule-day[open] .schedule-day-summary {
+            border-bottom: 1px solid #f0dfdc;
+        }
+
+        .date-badge {
+            min-width: 70px;
+            padding: 6px 10px;
+            border: 1px solid rgba(217, 155, 56, 0.65);
+            border-radius: 12px;
+            background: linear-gradient(145deg, #9b1d2b, var(--red-dark));
             color: #fff;
-            width: 145px;
-            padding: 10px 8px;
-            border-color: #932229;
+            text-align: center;
+            box-shadow: 0 3px 7px rgba(125, 17, 24, 0.14);
         }
 
         .date-solar {
-            font-weight: 800;
-            font-size: 1.05rem;
             display: block;
+            font-family: 'Coiny', cursive;
+            font-size: 1rem;
         }
 
         .date-lunar {
+            display: block;
             font-size: 0.78rem;
             opacity: 0.92;
-            display: block;
+        }
+
+        .day-toggle-hint {
+            flex: 1;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            text-align: right;
+        }
+
+        .day-icon {
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #f0cbd0;
+            border-radius: 50%;
+            background: var(--pink-soft);
+            font-size: 1.15rem;
+            transform-origin: 50% 70%;
+            animation: beauty-icon-sway 2.8s ease-in-out infinite;
+        }
+
+        .schedule-day[open] .day-icon {
+            animation: beauty-icon-open 450ms ease both;
+        }
+
+        .schedule-day-panel {
+            padding: 0 10px 10px;
+            animation: schedule-panel-open 280ms ease both;
+        }
+
+        .slot-grid {
+            display: grid;
+            grid-template-columns: repeat(9, minmax(0, 1fr));
+            gap: 5px;
+            padding-top: 10px;
+            border-top: 1px dashed #e6c6c8;
         }
 
         .slot-btn {
-            width: 100%;
-            min-height: 44px;
-            border: 1.5px solid transparent;
+            min-width: 0;
+            min-height: 38px;
+            border: 1px solid #f0dfdc;
             border-radius: 10px;
-            background: transparent;
+            background: linear-gradient(145deg, #fff, #fff5f2);
             font-family: inherit;
-            font-size: 0.95rem;
+            font-size: clamp(0.82rem, 1.7vw, 1rem);
             font-weight: 700;
             color: var(--text-main);
-            cursor: pointer;
-            transition: all 0.15s ease;
+            cursor: default;
+            box-shadow: 0 2px 4px rgba(125, 17, 24, 0.06);
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
         }
 
-        .slot-btn:hover:not(:disabled) {
-            background: var(--pink-soft);
-            border-color: var(--pink-bow);
-            color: var(--red-dark);
-            transform: translateY(-1px);
-        }
-
-        .slot-btn.is-surcharge {
-            background: #fff6e6;
-            border-color: #eed098;
-        }
-
         .slot-btn.is-full {
-            background: #f3e8e9;
-            color: #8c6d70;
-            cursor: not-allowed;
-            font-size: 1.25rem;
+            width: 30px;
+            min-height: 30px;
+            margin: auto;
+            border: 1.5px solid var(--gold);
+            border-radius: 50%;
+            background: var(--pink-soft);
+            color: var(--red-dark);
+            font-family: 'Coiny', cursive;
+            font-size: 0.95rem;
+            line-height: 1;
+            box-shadow: 0 2px 5px rgba(125, 17, 24, 0.16);
         }
 
-        .slot-tag {
-            font-size: 0.65rem;
-            font-weight: 600;
-            color: #9e650b;
-            margin-top: 1px;
+        .slot-btn.is-closed {
+            border-style: dashed;
+            background: #f6e8e9;
+            color: #977e80;
+            text-decoration: line-through;
         }
 
-        .slot-empty {
-            background: #faf5f0;
+        .slot-btn:disabled {
+            opacity: 1;
+        }
+
+        @keyframes schedule-panel-open {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes beauty-icon-sway {
+            0%, 100% {
+                transform: rotate(-7deg);
+            }
+
+            50% {
+                transform: rotate(7deg) translateY(-2px);
+            }
+        }
+
+        @keyframes beauty-icon-open {
+            0% {
+                transform: scale(1) rotate(0);
+            }
+
+            60% {
+                transform: scale(1.16) rotate(-12deg);
+            }
+
+            100% {
+                transform: scale(1) rotate(0);
+            }
         }
 
         /* Notes Section */
@@ -329,7 +508,43 @@
             background: #fff;
             border: 1px solid #ead4d6;
             border-radius: 14px;
-            font-size: 0.94rem;
+            font-size: 1.02rem;
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+
+        .notes-list li:nth-child(2) {
+            animation-delay: 70ms;
+        }
+
+        .notes-list li:nth-child(3) {
+            animation-delay: 140ms;
+        }
+
+        .notes-list li:nth-child(4) {
+            animation-delay: 210ms;
+        }
+
+        .notes-list li:nth-child(5) {
+            animation-delay: 280ms;
+        }
+
+        .notes-list li:nth-child(6) {
+            animation-delay: 350ms;
+        }
+
+        .notes-list li:nth-child(7) {
+            animation-delay: 420ms;
+        }
+
+        .notes-list li:nth-child(8) {
+            animation-delay: 490ms;
+        }
+
+        #luu-y.is-visible .notes-list li {
+            animation-name: note-arrive;
+            animation-duration: 500ms;
+            animation-fill-mode: both;
         }
 
         .notes-list li::before {
@@ -339,6 +554,7 @@
             top: 12px;
             color: var(--red-main);
             font-weight: 700;
+            animation: sparkle 2.2s ease-in-out infinite;
         }
 
         .notes-list strong {
@@ -351,88 +567,175 @@
             font-size: 1.7rem;
             color: var(--red-dark);
             margin-top: 20px;
+            animation: sign-float 3s ease-in-out infinite;
         }
 
         .sync-status {
             text-align: center;
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             color: var(--text-muted);
             margin-top: 10px;
         }
 
-        /* Modal */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(62, 32, 34, 0.55);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            z-index: 99;
+        @keyframes card-arrive {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .modal-backdrop.open {
-            display: flex;
+        @keyframes bow-bob {
+            0%, 100% {
+                transform: rotate(-8deg) translateY(0);
+            }
+
+            50% {
+                transform: rotate(8deg) translateY(-3px);
+            }
         }
 
-        .modal {
-            background: var(--bg-card);
-            border: 2px solid var(--pink-bow);
-            border-radius: 20px;
-            width: 100%;
-            max-width: 440px;
-            padding: 22px 20px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+        @keyframes bow-sway {
+            0%, 100% {
+                transform: rotate(-3deg) translateY(0);
+            }
+
+            50% {
+                transform: rotate(3deg) translateY(-5px);
+            }
         }
 
-        .modal h3 {
-            color: var(--red-dark);
-            font-size: 1.25rem;
-            margin-bottom: 6px;
+        @keyframes title-arrive {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.94);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
-        .modal-meta {
-            background: #fff;
-            border: 1px solid #ead4d6;
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 0.9rem;
-            margin: 10px 0 14px;
+        @keyframes title-glow {
+            0%, 100% {
+                text-shadow: 2px 3px 0 #7d1118, 0 5px 12px rgba(125, 17, 24, 0.18);
+            }
+
+            50% {
+                text-shadow: 2px 3px 0 #7d1118, 0 6px 20px rgba(217, 155, 56, 0.42);
+            }
         }
 
-        .field {
-            margin-bottom: 12px;
+        @keyframes text-arrive {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .field label {
-            display: block;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 4px;
-            color: var(--red-dark);
+        @keyframes ribbon-twinkle {
+            0%, 100% {
+                opacity: 0.72;
+                text-shadow: 0 0 0 rgba(217, 155, 56, 0);
+            }
+
+            50% {
+                opacity: 1;
+                text-shadow: 0 0 12px rgba(217, 155, 56, 0.75);
+            }
         }
 
-        .field input,
-        .field select,
-        .field textarea {
-            width: 100%;
-            padding: 9px 12px;
-            border-radius: 10px;
-            border: 1.5px solid var(--border-color);
-            font-family: inherit;
-            font-size: 0.92rem;
-            background: #fff;
+        @keyframes tag-arrive {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
 
-        .modal-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 14px;
+        @keyframes tag-glow {
+            0%, 100% {
+                box-shadow: 0 0 0 rgba(232, 162, 172, 0);
+            }
+
+            50% {
+                box-shadow: 0 0 16px rgba(232, 162, 172, 0.55);
+            }
         }
 
-        .modal-actions .btn {
-            flex: 1;
+        @keyframes note-arrive {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0.65;
+                transform: scale(0.85) rotate(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.15) rotate(18deg);
+            }
+        }
+
+        @keyframes sign-float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        @keyframes cue-bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(6px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .scroll-reveal {
+                opacity: 1;
+                transform: none;
+                filter: none;
+            }
         }
     </style>
 </head>
@@ -456,38 +759,40 @@
             <div class="hero-subtitle">Nhận Lịch Tết 2027</div>
             <div class="ribbon-divider">🎀 • 🎀 • 🎀</div>
             <div class="brand-tag" id="brandName">Quỳnh Trâm Nails</div>
-
-            <div class="hero-actions">
-                <a href="#lich-tet" class="btn btn-primary" style="text-decoration:none;">📅 Xem Lịch Trống</a>
-                <a href="#luu-y" class="btn btn-outline" style="text-decoration:none;">💌 Đọc Lưu Ý</a>
+            <div class="scroll-cue" aria-hidden="true">
+                <span>Các nàng cuộn xuống để xem lịch nhé ạ</span>
+                <span class="scroll-cue-arrow">↓</span>
             </div>
         </section>
 
         <!-- 2. BẢNG LỊCH TẾT -->
-        <section class="card" id="lich-tet">
+        <section class="card scroll-reveal" id="lich-tet">
             <div class="section-head">
                 <h2>Lịch Nail Tết 2027</h2>
-                <p>Chạm vào khung giờ trống để tạo sẵn tin nhắn đặt lịch gửi tiệm</p>
+                <p>Chọn ngày để xem các khung giờ</p>
             </div>
 
             <div class="legend">
                 <span class="legend-item"><span class="dot dot-open"></span> Còn trống</span>
                 <span class="legend-item"><span class="dot dot-full"></span> Đã kín (X)</span>
-                <span class="legend-item"><span class="dot dot-surcharge"></span> Khung có phụ thu</span>
+                <span class="legend-item"><span class="dot dot-closed"></span> Ngừng nhận</span>
             </div>
 
-            <div class="table-wrap">
-                <table>
-                    <tbody id="scheduleBody"></tbody>
-                </table>
+            <div class="schedule-search">
+                <label for="scheduleSearch">Các nàng có thể tìm ngày mún xem ở đây nhé: </label>
+                <input id="scheduleSearch" type="search" inputmode="numeric" autocomplete="off"
+                    placeholder="Nhập ngày, ví dụ: 25/1" aria-controls="scheduleList" />
+                <p class="search-status" id="searchStatus" aria-live="polite"></p>
             </div>
+
+            <div class="schedule-list" id="scheduleList"></div>
             <div class="sync-status" id="syncStatus">Đang hiển thị lịch mặc định</div>
         </section>
 
         <!-- 3. LƯU Ý -->
-        <section class="card" id="luu-y">
+        <section class="card scroll-reveal" id="luu-y">
             <div class="section-head">
-                <h2>Lưu Ý Nhỏ Khi Book Lịch Tết</h2>
+                <h2>Lưu Ý Nhỏ Khi Đến Tiệm</h2>
                 <p>Nàng đọc kỹ giúp tiệm để được phục vụ chu đáo nhất nha</p>
             </div>
 
@@ -497,38 +802,6 @@
         </section>
     </div>
 
-    <!-- MODAL ĐẶT LỊCH -->
-    <div class="modal-backdrop" id="bookingModal">
-        <div class="modal">
-            <h3>Đặt lịch nhanh</h3>
-            <div class="modal-meta" id="modalMeta"></div>
-
-            <div class="field">
-                <label for="custName">Tên của bạn</label>
-                <input type="text" id="custName" placeholder="Ví dụ: Ngọc Anh" />
-            </div>
-
-            <div class="field">
-                <label for="custType">Phân loại khách (để tính cọc)</label>
-                <select id="custType">
-                    <option value="Khách quen (cọc 100k)">Khách quen — Cọc 100k/lịch</option>
-                    <option value="Khách mới (cọc 200k)">Khách mới — Cọc 200k/lịch</option>
-                </select>
-            </div>
-
-            <div class="field">
-                <label for="custService">Dịch vụ / Ghi chú mẫu</label>
-                <textarea id="custService" rows="2"
-                    placeholder="Ví dụ: Úp móng + design nhẹ (mình gửi ảnh mẫu sau)"></textarea>
-            </div>
-
-            <div class="modal-actions">
-                <button class="btn btn-outline" id="closeModalBtn" type="button">Đóng</button>
-                <button class="btn btn-primary" id="copyMsgBtn" type="button">Copy tin nhắn gửi tiệm</button>
-            </div>
-        </div>
-    </div>
-
     <script>
         // =========================================================================
         // CẤU HÌNH DỄ SỬA CHO TIỆM (Sửa tên tiệm hoặc dán link Google Sheets CSV)
@@ -536,34 +809,31 @@
         const CONFIG = {
             brandName: "Quỳnh Trâm Nails",
             // Nếu muốn sửa lịch từ Google Sheets:
-            // 1. Tạo Google Sheet gồm các cột: solar, lunar, 8h, 11h, 14h, 17h, 20h, 23h
+            // 1. Tạo Google Sheet gồm các cột: solar, lunar, 7h, 8h, 9h, 10h, 11h, 12h, 13h, 14h, 15h, 16h, 17h, 18h, 19h, 20h, 21h, 22h, 23h, 24h
             // 2. Điền "X" vào ô đã kín, để trống nếu còn nhận khách, điền "-" nếu nghỉ không nhận
             // 3. Vào Tệp -> Chia sẻ -> Xuất bản lên web -> Chọn định dạng CSV -> Dán link vào đây:
             SHEET_CSV_URL: ""
         };
 
-        const TIME_SLOTS = ["8h", "11h", "14h", "17h", "20h", "23h"];
+        const TIME_SLOTS = ["7h", "8h", "9h", "10h", "11h", "12h", "13h", "14h", "15h", "16h", "17h", "18h", "19h", "20h", "21h", "22h", "23h", "24h"];
+        const emptySlots = () => Object.fromEntries(TIME_SLOTS.map(slot => [slot, ""]));
 
         // Lịch mặc định (sẽ được dùng nếu chưa gắn Google Sheets)
         const DEFAULT_SCHEDULE = [
-            { solar: "26/1", lunar: "19 tết âm lịch", slots: { "8h": "", "11h": "", "14h": "", "17h": "", "20h": "", "23h": "" } },
-            { solar: "27/1", lunar: "20 tết âm lịch", slots: { "8h": "", "11h": "", "14h": "", "17h": "", "20h": "", "23h": "" } },
-            { solar: "28/1", lunar: "21 tết âm lịch", slots: { "8h": "", "11h": "", "14h": "", "17h": "", "20h": "", "23h": "" } },
-            { solar: "29/1", lunar: "22 tết âm lịch", slots: { "8h": "", "11h": "", "14h": "", "17h": "", "20h": "", "23h": "" } },
-            { solar: "30/1", lunar: "23 tết âm lịch", slots: { "8h": "", "11h": "", "14h": "", "17h": "", "20h": "", "23h": "" } },
-            { solar: "31/1", lunar: "24 tết âm lịch", slots: { "8h": "", "11h": "", "14h": "", "17h": "", "20h": "", "23h": "" } },
-            { solar: "1/2", lunar: "25 tết âm lịch", slots: { "8h": "", "11h": "", "14h": "", "17h": "", "20h": "", "23h": "" } },
-            { solar: "2/2", lunar: "26 tết âm lịch", slots: { "8h": "X", "11h": "", "14h": "", "17h": "", "20h": "", "23h": "" } },
-            { solar: "3/2", lunar: "27 tết âm lịch", slots: { "8h": "", "11h": "", "14h": "", "17h": "", "20h": "", "23h": "" } },
-            { solar: "4/2", lunar: "28 tết âm lịch", slots: { "8h": "", "11h": "", "14h": "", "17h": "", "20h": "X", "23h": "" } },
-            { solar: "5/2", lunar: "29 tết âm lịch", slots: { "8h": "", "11h": "", "14h": "", "17h": "-", "20h": "-", "23h": "-" } }
+            { solar: "25/1", lunar: "18 tết âm lịch", slots: emptySlots() },
+            { solar: "26/1", lunar: "19 tết âm lịch", slots: emptySlots() },
+            { solar: "27/1", lunar: "20 tết âm lịch", slots: emptySlots() },
+            { solar: "28/1", lunar: "21 tết âm lịch", slots: emptySlots() },
+            { solar: "29/1", lunar: "22 tết âm lịch", slots: emptySlots() },
+            { solar: "30/1", lunar: "23 tết âm lịch", slots: emptySlots() },
+            { solar: "31/1", lunar: "24 tết âm lịch", slots: emptySlots() },
+            { solar: "1/2", lunar: "25 tết âm lịch", slots: emptySlots() },
+            { solar: "2/2", lunar: "26 tết âm lịch", slots: { ...emptySlots(), "7h": "X" } },
+            { solar: "3/2", lunar: "27 tết âm lịch", slots: emptySlots() },
+            { solar: "4/2", lunar: "28 tết âm lịch", slots: { ...emptySlots(), "20h": "X" } }
         ];
 
         const NOTES = [
-            "<strong>Khách quen cọc 100k/lịch</strong> • <strong>Khách mới cọc 200k/lịch</strong> (tiền cọc không quy đổi hoàn trả nếu đổi được lịch ngày/giờ khác).",
-            "Lịch từ ngày <strong>1/2 (25 Tết ÂL)</strong> đến <strong>4/2 (28 Tết ÂL)</strong> tiệm xin phép phụ thu <strong>10%</strong> trên tổng bill đối với dịch vụ nail & mi.",
-            "Lịch từ ngày <strong>27/1 (20 Tết ÂL)</strong> tiệm xin phép phụ thu <strong>15%/bill</strong> cho lịch trễ sau 21h.",
-            "Từ ngày <strong>30/1 (23 Tết ÂL)</strong> tiệm chỉ nhận design, không nhận cắt da sơn trơn và ngưng nhận lịch chân.",
             "<strong>Nailbox</strong> nhận đến hết ngày <strong>27/1 (20 Tết ÂL)</strong>.",
             "Ngày Tết lượng khách quá tải nên tiệm không nhận các mẫu vẽ, design quá cầu kì. Nàng hãy gửi mẫu cho tiệm trước để được tư vấn phù hợp nha.",
             "Ưu tiên cho khách đã book lịch, tiệm giữ lịch <strong>15 phút</strong>. Sau 15 phút tiệm xin phép huỷ lịch hoặc xếp vào giờ khác ạ.",
@@ -572,18 +842,6 @@
             "Nếu có tranh cãi về quy định đã được đăng tiệm xin phép không giải quyết ạ."
         ];
 
-        // Tự động tính ghi chú phụ thu theo ngày & giờ
-        function getSurchargeText(solar, slot) {
-            const notes = [];
-            if (["1/2", "2/2", "3/2", "4/2"].includes(solar)) {
-                notes.push("+10% bill (25-28 Tết)");
-            }
-            if (solar !== "26/1" && slot === "23h") {
-                notes.push("+15% (sau 21h)");
-            }
-            return notes;
-        }
-
         function renderNotes() {
             const ul = document.getElementById("notesList");
             ul.innerHTML = NOTES.map(item => `<li>${item}</li>`).join("");
@@ -591,43 +849,110 @@
             document.getElementById("footerSign").textContent = `♡ ${CONFIG.brandName} ♡`;
         }
 
+        const scheduleSearch = document.getElementById("scheduleSearch");
+        const searchStatus = document.getElementById("searchStatus");
+
+        function normalizeScheduleDate(value) {
+            const dateMatch = value.trim().match(/^(\d{1,2})\s*[/. -]\s*(\d{1,2})$/);
+            if (dateMatch) {
+                return `${Number(dateMatch[1])}/${Number(dateMatch[2])}`;
+            }
+            return value.trim().replace(/\s+/g, "").toLowerCase();
+        }
+
+        function filterSchedule(value) {
+            const query = normalizeScheduleDate(value);
+            const days = document.querySelectorAll(".schedule-day");
+            let matchCount = 0;
+
+            days.forEach(day => {
+                const matches = !query || normalizeScheduleDate(day.dataset.solarDate) === query;
+                day.hidden = !matches;
+                if (!matches) day.open = false;
+                if (matches) matchCount += 1;
+            });
+
+            if (!value.trim()) {
+                searchStatus.textContent = "";
+            } else if (matchCount === 0) {
+                searchStatus.textContent = `Không tìm thấy ngày "${value.trim()}".`;
+            } else {
+                searchStatus.textContent = `Đang hiển thị ${matchCount} ngày khớp.`;
+            }
+        }
+
+        scheduleSearch.addEventListener("input", () => filterSchedule(scheduleSearch.value));
+
         function renderSchedule(rows) {
-            const tbody = document.getElementById("scheduleBody");
-            tbody.innerHTML = "";
+            const scheduleList = document.getElementById("scheduleList");
+            scheduleList.innerHTML = "";
 
-            rows.forEach(row => {
-                const tr = document.createElement("tr");
+            rows.forEach((row, rowIndex) => {
+                const day = document.createElement("details");
+                day.className = "schedule-day";
+                day.dataset.solarDate = row.solar;
 
-                const dateTd = document.createElement("td");
-                dateTd.className = "date-cell";
-                dateTd.innerHTML = `<span class="date-solar">${row.solar}</span><span class="date-lunar">(${row.lunar})</span>`;
-                tr.appendChild(dateTd);
+                const summary = document.createElement("summary");
+                summary.className = "schedule-day-summary";
+                summary.setAttribute("aria-controls", `schedule-slots-${rowIndex}`);
+
+                const dateBadge = document.createElement("span");
+                dateBadge.className = "date-badge";
+                const solarDate = document.createElement("span");
+                solarDate.className = "date-solar";
+                solarDate.textContent = row.solar;
+                const lunarDate = document.createElement("span");
+                lunarDate.className = "date-lunar";
+                lunarDate.textContent = `(${row.lunar})`;
+                dateBadge.append(solarDate, lunarDate);
+
+                const hint = document.createElement("span");
+                hint.className = "day-toggle-hint";
+                hint.textContent = "Xem khung giờ";
+                const beautyIcon = document.createElement("span");
+                beautyIcon.className = "day-icon";
+                beautyIcon.setAttribute("aria-hidden", "true");
+                beautyIcon.textContent = "💅";
+                summary.append(dateBadge, hint, beautyIcon);
+
+                const panel = document.createElement("div");
+                panel.className = "schedule-day-panel";
+                panel.id = `schedule-slots-${rowIndex}`;
+                const slotGrid = document.createElement("div");
+                slotGrid.className = "slot-grid";
 
                 TIME_SLOTS.forEach(slot => {
-                    const td = document.createElement("td");
                     const rawVal = (row.slots[slot] || "").trim().toUpperCase();
+                    const slotItem = document.createElement(rawVal === "-" ? "span" : "button");
+                    slotItem.className = "slot-btn";
+                    slotItem.textContent = rawVal === "X" ? "X" : slot;
 
-                    if (rawVal === "-") {
-                        td.className = "slot-empty";
-                    } else if (rawVal === "X") {
-                        const btn = document.createElement("button");
-                        btn.className = "slot-btn is-full";
-                        btn.disabled = true;
-                        btn.textContent = "X";
-                        td.appendChild(btn);
+                    if (rawVal === "X") {
+                        slotItem.classList.add("is-full");
+                        slotItem.disabled = true;
+                        slotItem.setAttribute("aria-label", `${slot}: đã kín`);
+                    } else if (rawVal === "-") {
+                        slotItem.classList.add("is-closed");
+                        slotItem.setAttribute("aria-label", `${slot}: ngừng nhận`);
                     } else {
-                        const surcharge = getSurchargeText(row.solar, slot);
-                        const btn = document.createElement("button");
-                        btn.className = "slot-btn" + (surcharge.length ? " is-surcharge" : "");
-                        btn.innerHTML = `<span>${slot}</span>${surcharge.length ? `<span class="slot-tag">phụ thu</span>` : ""}`;
-                        btn.addEventListener("click", () => openBookingModal(row, slot, surcharge));
-                        td.appendChild(btn);
+                        slotItem.disabled = true;
                     }
-                    tr.appendChild(td);
+
+                    slotGrid.appendChild(slotItem);
                 });
 
-                tbody.appendChild(tr);
+                panel.appendChild(slotGrid);
+                day.append(summary, panel);
+                day.addEventListener("toggle", () => {
+                    if (!day.open) return;
+                    scheduleList.querySelectorAll(".schedule-day[open]").forEach(openDay => {
+                        if (openDay !== day) openDay.open = false;
+                    });
+                });
+                scheduleList.appendChild(day);
             });
+
+            filterSchedule(scheduleSearch.value);
         }
 
         // Parse CSV đơn giản từ Google Sheets
@@ -668,48 +993,21 @@
             document.getElementById("syncStatus").textContent = "Đang dùng lịch dự phòng";
         }
 
-        // Modal logic
-        let currentPick = null;
-        const modal = document.getElementById("bookingModal");
+        const revealSections = document.querySelectorAll(".scroll-reveal");
+        if ("IntersectionObserver" in window) {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
 
-        function openBookingModal(row, slot, surcharge) {
-            currentPick = { solar: row.solar, lunar: row.lunar, slot, surcharge };
-            document.getElementById("modalMeta").innerHTML = `
-        <div><strong>Khung giờ chọn:</strong> ${slot} ngày ${row.solar} (${row.lunar})</div>
-        <div><strong>Lưu ý phụ thu:</strong> ${surcharge.length ? surcharge.join(" • ") : "Không có phụ thu khung giờ này"}</div>
-      `;
-            modal.classList.add("open");
+            revealSections.forEach(section => revealObserver.observe(section));
+        } else {
+            revealSections.forEach(section => section.classList.add("is-visible"));
         }
-
-        document.getElementById("closeModalBtn").addEventListener("click", () => {
-            modal.classList.remove("open");
-        });
-        modal.addEventListener("click", (e) => {
-            if (e.target === modal) modal.classList.remove("open");
-        });
-
-        document.getElementById("copyMsgBtn").addEventListener("click", async () => {
-            if (!currentPick) return;
-            const name = document.getElementById("custName").value.trim() || "(chưa điền)";
-            const type = document.getElementById("custType").value;
-            const service = document.getElementById("custService").value.trim() || "(sẽ gửi ảnh mẫu sau)";
-            const msg = [
-                `Chào ${CONFIG.brandName}, mình muốn đặt lịch Tết:`,
-                `- Tên: ${name}`,
-                `- Phân loại: ${type}`,
-                `- Thời gian: ${currentPick.slot} ngày ${currentPick.solar} (${currentPick.lunar})`,
-                `- Dịch vụ / mẫu: ${service}`,
-                currentPick.surcharge.length ? `- Đã xem lưu ý phụ thu: ${currentPick.surcharge.join(", ")}` : `- Đã xem lưu ý đặt lịch của tiệm.`
-            ].join("\n");
-
-            try {
-                await navigator.clipboard.writeText(msg);
-                alert("Đã copy tin nhắn đặt lịch! Bạn dán vào Zalo/IG gửi tiệm nha.");
-                modal.classList.remove("open");
-            } catch {
-                prompt("Bạn copy thủ công nội dung bên dưới nhé:", msg);
-            }
-        });
 
         loadData();
     </script>
