@@ -182,6 +182,168 @@
             animation: tag-arrive 700ms 420ms both, tag-glow 3s 1.2s ease-in-out infinite;
         }
 
+        .hero-contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .hero-contact-link {
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            display: grid;
+            place-items: center;
+            border: 1.5px solid var(--pink-bow);
+            border-radius: 50%;
+            background: var(--bg-card);
+            color: var(--red-main);
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(125, 17, 24, 0.1);
+            animation: contact-float 3s ease-in-out infinite;
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .hero-contact-link:nth-child(2) {
+            animation-delay: 180ms;
+        }
+
+        .hero-contact-link:nth-child(3) {
+            animation-delay: 360ms;
+        }
+
+        .hero-contact-link:hover {
+            box-shadow: 0 7px 14px rgba(125, 17, 24, 0.16);
+        }
+
+        .hero-contact-link:focus-visible {
+            outline: 2px solid var(--red-main);
+            outline-offset: 3px;
+        }
+
+        .hero-contact-link.facebook {
+            border-color: #1877f2;
+            background: #1877f2;
+            color: #fff;
+        }
+
+        .hero-contact-link svg {
+            width: 21px;
+            height: 21px;
+            fill: currentColor;
+        }
+
+        .phone-dialog {
+            position: relative;
+            width: min(380px, calc(100% - 32px));
+            margin: auto;
+            padding: 30px 24px 24px;
+            border: 1.5px solid var(--pink-bow);
+            border-radius: 24px;
+            background: linear-gradient(160deg, #fffaf3, #f9eaec);
+            color: var(--text-main);
+            font: inherit;
+            text-align: center;
+            box-shadow: 0 20px 55px rgba(62, 32, 34, 0.25);
+        }
+
+        .phone-dialog::backdrop {
+            background: rgba(62, 32, 34, 0.48);
+            backdrop-filter: blur(4px);
+        }
+
+        .phone-dialog[open] {
+            animation: phone-dialog-in 260ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+        }
+
+        .phone-dialog-close {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            border: 1px solid #efd6d8;
+            border-radius: 50%;
+            background: #fff;
+            color: var(--red-dark);
+            font: inherit;
+            font-size: 1.25rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .phone-dialog-icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 12px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--pink-bow);
+            border-radius: 50%;
+            background: var(--pink-soft);
+            font-size: 1.6rem;
+        }
+
+        .phone-dialog h2 {
+            margin-bottom: 8px;
+            color: var(--red-dark);
+            font-family: 'Coiny', cursive;
+            font-size: 1.35rem;
+            font-weight: 400;
+        }
+
+        .phone-dialog p {
+            margin-bottom: 18px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .phone-dialog-copy,
+        .phone-dialog-call {
+            min-height: 44px;
+            padding: 9px 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid var(--red-dark);
+            border-radius: 999px;
+            background: var(--red-main);
+            color: #fff;
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(125, 17, 24, 0.18);
+        }
+
+        .phone-dialog-copy {
+            cursor: pointer;
+        }
+
+        .phone-dialog-call {
+            min-height: 38px;
+            border-color: transparent;
+            background: transparent;
+            color: var(--red-dark);
+            box-shadow: none;
+        }
+
+        .phone-dialog-copy-status {
+            min-height: 1.3em;
+            margin: 10px 0 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .phone-dialog-copy:focus-visible,
+        .phone-dialog-call:focus-visible,
+        .phone-dialog-close:focus-visible {
+            outline: 2px solid var(--red-main);
+            outline-offset: 3px;
+        }
+
         .scroll-cue {
             display: flex;
             flex-direction: column;
@@ -570,11 +732,108 @@
             animation: sign-float 3s ease-in-out infinite;
         }
 
+        .address-map {
+            width: min(100%, 520px);
+            margin: 0 auto;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #e8c9cb;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #fff, #fff3f1);
+            color: var(--red-dark);
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(125, 17, 24, 0.07);
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .address-map:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 16px rgba(125, 17, 24, 0.13);
+        }
+
+        .address-map:focus-visible {
+            outline: 2px solid var(--red-main);
+            outline-offset: 3px;
+        }
+
+        .address-map-pin {
+            font-size: 1.6rem;
+        }
+
+        .address-map-info {
+            flex: 1;
+        }
+
+        .address-map-info strong,
+        .address-map-info span {
+            display: block;
+        }
+
+        .address-map-info strong {
+            font-family: 'Coiny', cursive;
+            font-size: 1rem;
+        }
+
+        .address-map-info span {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .address-map-arrow {
+            color: var(--red-main);
+            font-size: 1.2rem;
+        }
+
         .sync-status {
             text-align: center;
             font-size: 0.9rem;
             color: var(--text-muted);
             margin-top: 10px;
+        }
+
+        .schedule-update-time {
+            display: block;
+            margin-top: 3px;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            text-align: center;
+        }
+
+        .back-to-top {
+            position: fixed;
+            right: max(16px, env(safe-area-inset-right));
+            bottom: max(16px, env(safe-area-inset-bottom));
+            z-index: 20;
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border: 1.5px solid var(--pink-bow);
+            border-radius: 50%;
+            background: var(--bg-card);
+            color: var(--red-dark);
+            box-shadow: 0 5px 16px rgba(125, 17, 24, 0.2);
+            font: inherit;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: transform 180ms ease, background-color 180ms ease;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            background: var(--pink-soft);
+        }
+
+        .back-to-top:focus-visible {
+            outline: 2px solid var(--red-main);
+            outline-offset: 3px;
+        }
+
+        .back-to-top[hidden] {
+            display: none;
         }
 
         @keyframes card-arrive {
@@ -721,6 +980,28 @@
             }
         }
 
+        @keyframes contact-float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-3px);
+            }
+        }
+
+        @keyframes phone-dialog-in {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -759,8 +1040,28 @@
             <div class="hero-subtitle">Nhận Lịch Tết 2027</div>
             <div class="ribbon-divider">🎀 • 🎀 • 🎀</div>
             <div class="brand-tag" id="brandName">Quỳnh Trâm Nails</div>
+            <nav class="hero-contact-links" aria-label="Liên hệ tiệm">
+                <a class="hero-contact-link facebook" href="https://www.facebook.com/hqt6767" target="_blank"
+                    rel="noopener noreferrer" aria-label="Mở Facebook Quỳnh Trâm Nails" title="Facebook">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8v3h2.5V21h3z" />
+                    </svg>
+                </a>
+                <a class="hero-contact-link" href="https://maps.app.goo.gl/21wyT8MxEHcJYgzb6" target="_blank"
+                    rel="noopener noreferrer" aria-label="Mở địa chỉ tiệm trên Google Maps" title="Địa chỉ">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 10a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
+                    </svg>
+                </a>
+                <button class="hero-contact-link" id="phonePopupTrigger" type="button" aria-label="Xem thông tin gọi điện"
+                    aria-haspopup="dialog" title="Gọi điện">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.5.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17.9 17.9 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.5 1 1 0 0 1-.2 1z" />
+                    </svg>
+                </button>
+            </nav>
             <div class="scroll-cue" aria-hidden="true">
-                <span>Các nàng cuộn xuống để xem lịch nhé ạ</span>
+                <span>Các nàng cuộn xuống để xem thông tin cụ thể nhé ~~</span>
                 <span class="scroll-cue-arrow">↓</span>
             </div>
         </section>
@@ -779,7 +1080,7 @@
             </div>
 
             <div class="schedule-search">
-                <label for="scheduleSearch">Các nàng có thể tìm ngày mún xem ở đây nhé: </label>
+                <label for="scheduleSearch">Các nàng có thể tìm ngày mún xem ở đây: </label>
                 <input id="scheduleSearch" type="search" inputmode="numeric" autocomplete="off"
                     placeholder="Nhập ngày, ví dụ: 25/1" aria-controls="scheduleList" />
                 <p class="search-status" id="searchStatus" aria-live="polite"></p>
@@ -787,9 +1088,28 @@
 
             <div class="schedule-list" id="scheduleList"></div>
             <div class="sync-status" id="syncStatus">Đang hiển thị lịch mặc định</div>
+            <time class="schedule-update-time" id="scheduleUpdateTime" aria-live="polite"></time>
         </section>
 
-        <!-- 3. LƯU Ý -->
+        <!-- 3. ĐỊA CHỈ -->
+        <section class="card scroll-reveal" id="dia-chi">
+            <div class="section-head">
+                <h2>Địa Chỉ Tiệm</h2>
+                <p>Quỳnh Trâm Nails &amp; Mi</p>
+            </div>
+
+            <a class="address-map" href="https://maps.app.goo.gl/21wyT8MxEHcJYgzb6" target="_blank"
+                rel="noopener noreferrer" aria-label="Mở vị trí Quỳnh Trâm Nails & Mi trên Google Maps">
+                <span class="address-map-pin" aria-hidden="true">📍</span>
+                <span class="address-map-info">
+                    <strong>Tiên Thanh, Tiên Lãng, Hải Phòng</strong>
+                    <span>Nhấn để xem vị trí chính xác và chỉ đường</span>
+                </span>
+                <span class="address-map-arrow" aria-hidden="true">↗</span>
+            </a>
+        </section>
+
+        <!-- 4. LƯU Ý -->
         <section class="card scroll-reveal" id="luu-y">
             <div class="section-head">
                 <h2>Lưu Ý Nhỏ Khi Đến Tiệm</h2>
@@ -801,6 +1121,20 @@
             <div class="footer-sign" id="footerSign">♡ Quỳnh Trâm Nails ♡</div>
         </section>
     </div>
+
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Lên đầu trang" title="Lên đầu trang" hidden>
+        <span aria-hidden="true">↑</span>
+    </button>
+
+    <dialog class="phone-dialog" id="phoneDialog" aria-labelledby="phoneDialogTitle">
+        <button class="phone-dialog-close" id="closePhoneDialog" type="button" aria-label="Đóng">×</button>
+        <div class="phone-dialog-icon" aria-hidden="true">💅</div>
+        <h2 id="phoneDialogTitle">Liên hệ với em</h2>
+        <p>Nếu chưa thấy em rep tin nhắn các nàng có thể gọi cho em nha!! iu iu</p>
+        <button class="phone-dialog-copy" id="copyPhoneNumber" type="button">Sao chép 0383936703</button>
+        <a class="phone-dialog-call" href="tel:0383936703">Gọi điện</a>
+        <p class="phone-dialog-copy-status" id="phoneCopyStatus" aria-live="polite"></p>
+    </dialog>
 
     <script>
         // =========================================================================
@@ -953,6 +1287,16 @@
             });
 
             filterSchedule(scheduleSearch.value);
+            const updatedAt = new Date();
+            const scheduleUpdateTime = document.getElementById("scheduleUpdateTime");
+            scheduleUpdateTime.dateTime = updatedAt.toISOString();
+            scheduleUpdateTime.textContent = `Lần tải lịch gần nhất: ${new Intl.DateTimeFormat("vi-VN", {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            }).format(updatedAt)}`;
         }
 
         // Parse CSV đơn giản từ Google Sheets
@@ -1008,6 +1352,68 @@
         } else {
             revealSections.forEach(section => section.classList.add("is-visible"));
         }
+
+        const backToTopButton = document.getElementById("backToTop");
+        const updateBackToTopVisibility = () => {
+            backToTopButton.hidden = window.scrollY < 400;
+        };
+        window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+        updateBackToTopVisibility();
+        backToTopButton.addEventListener("click", () => {
+            const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+            window.scrollTo({ top: 0, behavior });
+        });
+
+        const phoneDialog = document.getElementById("phoneDialog");
+        document.getElementById("phonePopupTrigger").addEventListener("click", () => {
+            if (!phoneDialog.open) phoneDialog.showModal();
+        });
+        document.getElementById("closePhoneDialog").addEventListener("click", () => phoneDialog.close());
+        phoneDialog.addEventListener("click", event => {
+            if (event.target !== phoneDialog) return;
+            const bounds = phoneDialog.getBoundingClientRect();
+            if (event.clientX < bounds.left || event.clientX > bounds.right ||
+                event.clientY < bounds.top || event.clientY > bounds.bottom) {
+                phoneDialog.close();
+            }
+        });
+
+        const phoneNumber = "0383936703";
+        const phoneCopyStatus = document.getElementById("phoneCopyStatus");
+        document.getElementById("copyPhoneNumber").addEventListener("click", async () => {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    try {
+                        await navigator.clipboard.writeText(phoneNumber);
+                        phoneCopyStatus.textContent = "Đã sao chép số điện thoại.";
+                        return;
+                    } catch (error) {
+                        console.warn("Clipboard API failed; trying the compatibility fallback.", error);
+                    }
+                }
+
+                const fallbackInput = document.createElement("textarea");
+                fallbackInput.value = phoneNumber;
+                fallbackInput.setAttribute("readonly", "");
+                fallbackInput.style.position = "fixed";
+                fallbackInput.style.opacity = "0";
+                document.body.appendChild(fallbackInput);
+                let copied;
+                try {
+                    fallbackInput.focus();
+                    fallbackInput.select();
+                    copied = document.execCommand("copy");
+                } finally {
+                    fallbackInput.remove();
+                }
+
+                if (!copied) throw new Error("Copy command was not accepted.");
+                phoneCopyStatus.textContent = "Đã sao chép số điện thoại.";
+            } catch (error) {
+                console.error("Could not copy the phone number.", error);
+                phoneCopyStatus.textContent = `Không thể tự sao chép. Số điện thoại: ${phoneNumber}`;
+            }
+        });
 
         loadData();
     </script>
