@@ -144,6 +144,78 @@
             animation: text-arrive 600ms ease both;
         }
 
+        .announcement-toggle {
+            position: fixed;
+            top: max(12px, env(safe-area-inset-top));
+            right: max(12px, env(safe-area-inset-right));
+            z-index: 50;
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            border: 1.5px solid var(--pink-bow);
+            border-radius: 50%;
+            background: var(--bg-card);
+            color: var(--red-dark);
+            box-shadow: 0 5px 16px rgba(125, 17, 24, 0.18);
+            font-size: 1.35rem;
+            cursor: pointer;
+            animation: music-toggle-pulse 1.8s ease-in-out infinite;
+        }
+
+        .announcement-toggle[hidden],
+        .announcement-popover[hidden] {
+            display: none;
+        }
+
+        .announcement-toggle:focus-visible,
+        .announcement-close:focus-visible {
+            outline: 2px solid var(--red-main);
+            outline-offset: 3px;
+        }
+
+        .announcement-popover {
+            position: fixed;
+            top: max(66px, calc(env(safe-area-inset-top) + 58px));
+            right: max(12px, env(safe-area-inset-right));
+            z-index: 49;
+            width: min(360px, calc(100vw - 40px));
+            padding: 14px 42px 14px 14px;
+            border: 1.5px solid var(--pink-bow);
+            border-radius: 18px;
+            background: linear-gradient(145deg, #fffaf3, #f9eaec);
+            box-shadow: 0 10px 28px rgba(125, 17, 24, 0.2);
+            animation: music-prompt-in 240ms ease both;
+        }
+
+        .announcement-popover .hero-announcement {
+            max-width: none;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+            animation: none;
+            text-align: left;
+        }
+
+        .announcement-close {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #efd6d8;
+            border-radius: 50%;
+            background: #fff;
+            color: var(--red-dark);
+            font: inherit;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
         .hero-bow {
             width: 150px;
             max-width: 45%;
@@ -250,7 +322,7 @@
         }
 
         .music-toggle {
-            min-height: 38px;
+            min-height: 44px;
             margin: 0;
             padding: 6px 14px;
             display: inline-flex;
@@ -334,7 +406,7 @@
         }
 
         .music-prompt-actions button {
-            min-height: 34px;
+            min-height: 44px;
             padding: 5px 13px;
             border: 1px solid var(--pink-bow);
             border-radius: 999px;
@@ -570,6 +642,7 @@
             font: inherit;
             font-size: 1rem;
             box-shadow: inset 0 1px 3px rgba(125, 17, 24, 0.05);
+            -webkit-appearance: none;
         }
 
         .schedule-search input:focus-visible {
@@ -713,7 +786,7 @@
         .schedule-day-panel-content {
             min-height: 0;
             overflow: hidden;
-            padding: 0;
+            padding: 0 12px;
             opacity: 0;
             transform: translateY(-6px);
             transition: opacity 240ms ease, transform 320ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -1175,6 +1248,194 @@
             }
         }
 
+        @media (max-width: 600px) {
+            body {
+                padding: 12px 10px 32px;
+            }
+
+            .container {
+                gap: 16px;
+            }
+
+            .card {
+                padding: 22px 14px;
+                border-radius: 18px;
+            }
+
+            .hero {
+                min-height: calc(100svh - 44px);
+                padding: 26px 14px 22px;
+            }
+
+            .hero-announcement {
+                margin-bottom: 12px;
+                padding: 7px 10px;
+                font-size: 0.94rem;
+            }
+
+            .hero-bow {
+                width: 118px;
+                margin-bottom: -8px;
+            }
+
+            .hero-title {
+                font-size: clamp(1.8rem, 8vw, 2.5rem);
+            }
+
+            .hero-subtitle {
+                font-size: clamp(1.55rem, 7.2vw, 2rem);
+                line-height: 1.15;
+            }
+
+            .ribbon-divider {
+                margin: 8px auto 10px;
+            }
+
+            .hero-contact-links {
+                gap: 9px;
+                margin-top: 14px;
+            }
+
+            .music-invite-wrap {
+                margin-top: 10px;
+            }
+
+            .music-toggle {
+                min-height: 44px;
+            }
+
+            .music-prompt-actions button {
+                min-height: 44px;
+                padding-right: 12px;
+                padding-left: 12px;
+            }
+
+            .scroll-cue {
+                margin-top: 14px;
+                font-size: 0.9rem;
+            }
+
+            .section-head {
+                margin-bottom: 14px;
+            }
+
+            .section-head h2 {
+                font-size: clamp(1.25rem, 5.5vw, 1.55rem);
+            }
+
+            .legend {
+                gap: 8px 12px;
+                font-size: 0.9rem;
+            }
+
+            .schedule-day-summary {
+                min-height: 56px;
+                gap: 8px;
+                padding: 8px 10px;
+            }
+
+            .schedule-day-panel-content {
+                padding-right: 8px;
+                padding-left: 8px;
+            }
+
+            .date-badge {
+                min-width: 64px;
+                padding: 5px 7px;
+            }
+
+            .date-lunar {
+                font-size: 0.74rem;
+            }
+
+            .day-toggle-hint {
+                font-size: 0.88rem;
+            }
+
+            .day-icon {
+                width: 32px;
+                height: 32px;
+                flex-basis: 32px;
+                font-size: 1.05rem;
+            }
+
+            .slot-grid {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                gap: 6px;
+            }
+
+            .slot-btn {
+                min-height: 40px;
+                font-size: 0.95rem;
+            }
+
+            .address-map {
+                padding: 12px;
+                gap: 9px;
+            }
+
+            .notes-list {
+                gap: 9px;
+            }
+
+            .notes-list li {
+                padding: 11px 11px 11px 31px;
+                font-size: 0.98rem;
+            }
+
+            .notes-list li::before {
+                left: 11px;
+                top: 11px;
+            }
+
+            .back-to-top {
+                right: max(12px, env(safe-area-inset-right));
+                bottom: max(12px, env(safe-area-inset-bottom));
+                width: 44px;
+                height: 44px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            body {
+                padding-right: 8px;
+                padding-left: 8px;
+            }
+
+            .card {
+                padding-right: 11px;
+                padding-left: 11px;
+            }
+
+            .hero {
+                padding-right: 11px;
+                padding-left: 11px;
+            }
+
+            .hero-contact-link {
+                width: 44px;
+                height: 44px;
+            }
+
+            .music-prompt {
+                padding: 10px 11px;
+            }
+
+            .schedule-day-summary {
+                gap: 6px;
+                padding-right: 8px;
+                padding-left: 8px;
+            }
+
+            .day-toggle-hint {
+                font-size: 0.82rem;
+            }
+
+            .slot-grid {
+                gap: 5px;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -1198,7 +1459,7 @@
     <div class="container">
         <!-- 1. HERO -->
         <section class="card hero">
-            <p class="hero-announcement">
+            <p class="hero-announcement" id="announcementMessage">
                 Lịch này shop sẽ cập nhật liên tục nên nàng yên tâm sẽ khum bị trùng. Nàng chỉ cần xem và
                 nhắn cho shop để đặt lịch thui nhé ạ!
             </p>
@@ -1275,7 +1536,7 @@
             <div class="schedule-search">
                 <label for="scheduleSearch">Nàng có thể tìm ngày mún xem ở đây: </label>
                 <input id="scheduleSearch" type="search" inputmode="numeric" autocomplete="off"
-                    placeholder="Nhập ngày, ví dụ: 25/1" aria-controls="scheduleList" />
+                    placeholder="Nhập ngày, ví dụ: 25 hoặc 25/1" aria-controls="scheduleList" />
                 <p class="search-status" id="searchStatus" aria-live="polite"></p>
             </div>
 
@@ -1315,6 +1576,15 @@
         </section>
     </div>
 
+    <button class="announcement-toggle" id="announcementToggle" type="button" aria-label="Mở thông báo"
+        aria-controls="announcementPopover" aria-expanded="false" title="Xem thông báo" hidden>
+        <span aria-hidden="true">📢</span>
+    </button>
+    <div class="announcement-popover" id="announcementPopover" role="region" aria-labelledby="announcementMessage"
+        hidden>
+        <button class="announcement-close" id="closeAnnouncement" type="button" aria-label="Đóng thông báo">×</button>
+    </div>
+
     <audio id="backgroundMusic"
         src="./Một Năm Mới Bình An - Sơn Tùng M-TP x AM Remix ♫ Đàn Em Thơ Khoe Áo Mới Remix Nhạc Tết 2027.mp3"
         preload="auto"></audio>
@@ -1343,7 +1613,7 @@
             // 1. Tạo Google Sheet gồm các cột: solar, lunar, 7h, 8h, 9h, 10h, 11h, 12h, 13h, 14h, 15h, 16h, 17h, 18h, 19h, 20h, 21h, 22h, 23h, 24h
             // 2. Điền "X" vào ô đã kín, để trống nếu còn nhận khách, điền "-" nếu nghỉ không nhận
             // 3. Vào Tệp -> Chia sẻ -> Xuất bản lên web -> Chọn định dạng CSV -> Dán link vào đây:
-            SHEET_CSV_URL: ""
+            SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTPIiN76kD9BldMHZTmQ7D8Ndrp1WBptxojQDHiQUF4a-yxwrvrA6sYlSWqfkM8fX9-hsJNviEIGsoS/pub?output=csv"
         };
 
         const TIME_SLOTS = ["7h", "8h", "9h", "10h", "11h", "12h", "13h", "14h", "15h", "16h", "17h", "18h", "19h", "20h", "21h", "22h", "23h", "24h"];
@@ -1420,11 +1690,15 @@
 
         function filterSchedule(value) {
             const query = normalizeScheduleDate(value);
+            const dayOnlyMatch = query.match(/^(\d{1,2})\/?$/);
             const days = document.querySelectorAll(".schedule-day");
             let matchCount = 0;
 
             days.forEach(day => {
-                const matches = !query || normalizeScheduleDate(day.dataset.solarDate) === query;
+                const solarDate = normalizeScheduleDate(day.dataset.solarDate);
+                const solarDay = Number(solarDate.split("/")[0]);
+                const matches = !query || solarDate === query ||
+                    Boolean(dayOnlyMatch && solarDay === Number(dayOnlyMatch[1]));
                 day.hidden = !matches;
                 if (!matches) {
                     const closeTimer = scheduleCloseTimers.get(day);
@@ -1605,6 +1879,33 @@
         backToTopButton.addEventListener("click", () => {
             const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
             window.scrollTo({ top: 0, behavior });
+        });
+
+        const heroAnnouncement = document.getElementById("announcementMessage");
+        const announcementToggle = document.getElementById("announcementToggle");
+        const announcementPopover = document.getElementById("announcementPopover");
+        const closeAnnouncementButton = document.getElementById("closeAnnouncement");
+        const setAnnouncementOpen = isOpen => {
+            announcementPopover.hidden = !isOpen;
+            announcementToggle.setAttribute("aria-expanded", String(isOpen));
+            announcementToggle.setAttribute("aria-label", isOpen ? "Đóng thông báo" : "Mở thông báo");
+        };
+        window.setTimeout(() => {
+            announcementPopover.appendChild(heroAnnouncement);
+            announcementToggle.hidden = false;
+        }, 10000);
+        announcementToggle.addEventListener("click", () => {
+            setAnnouncementOpen(announcementPopover.hidden);
+        });
+        closeAnnouncementButton.addEventListener("click", () => {
+            setAnnouncementOpen(false);
+            announcementToggle.focus();
+        });
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && !announcementPopover.hidden) {
+                setAnnouncementOpen(false);
+                announcementToggle.focus();
+            }
         });
 
         const phoneDialog = document.getElementById("phoneDialog");
