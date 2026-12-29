@@ -1282,6 +1282,34 @@
                 padding: 12px 10px 32px;
             }
 
+            .card {
+                animation: none;
+                transition: none;
+            }
+
+            .scroll-reveal,
+            .scroll-reveal.is-visible {
+                opacity: 1;
+                transform: none;
+                filter: none;
+                transition: none;
+            }
+
+            .card::before,
+            .card::after,
+            .hero-bow,
+            .hero-title,
+            .ribbon-divider,
+            .brand-tag,
+            .hero-contact-link,
+            .music-toggle.is-highlighted,
+            .scroll-cue-arrow,
+            .announcement-toggle,
+            .notes-list li::before,
+            .footer-sign {
+                animation: none;
+            }
+
             .container {
                 gap: 16px;
             }
@@ -1914,9 +1942,19 @@
 
         const backToTopButton = document.getElementById("backToTop");
         const updateBackToTopVisibility = () => {
-            backToTopButton.hidden = window.scrollY < 400;
+            const shouldShow = window.scrollY >= 400;
+            if (backToTopButton.hidden === !shouldShow) return;
+            backToTopButton.hidden = !shouldShow;
         };
-        window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+        let backToTopUpdateScheduled = false;
+        window.addEventListener("scroll", () => {
+            if (backToTopUpdateScheduled) return;
+            backToTopUpdateScheduled = true;
+            window.requestAnimationFrame(() => {
+                updateBackToTopVisibility();
+                backToTopUpdateScheduled = false;
+            });
+        }, { passive: true });
         updateBackToTopVisibility();
         backToTopButton.addEventListener("click", () => {
             const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
