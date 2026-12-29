@@ -1863,7 +1863,7 @@
                 const rows = parseCSV(text);
                 if (rows.length > 0) {
                     renderSchedule(rows);
-                    document.getElementById("syncStatus").textContent = "Đã đồng bộ lịch mới nhất từ Google Sheets";
+                    document.getElementById("syncStatus").textContent = "Đã update lịch mới nhất";
                     return;
                 }
             } catch (e) {
